@@ -1,7 +1,7 @@
 [package]
 name = "slam_presale"
 version = "0.1.0"
-description = "SLAM token presale program: 10-round SOL/USDC/USDT sale with linear vesting"
+description = "ARCHIVED/FROZEN — SLAM public presale retired; never deploy to mainnet"
 edition = "2021"
 
 [lib]

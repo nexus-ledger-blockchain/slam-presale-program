@@ -1,8 +1,8 @@
 /**
- * Runs the one-time `initialize` instruction against devnet, using the mint
- * created by create-mint.ts. Run that first.
+ * ARCHIVED / FROZEN — do not run. slam_presale is retired and must never be
+ * deployed or initialized on mainnet. See ../ARCHIVED.md.
  *
- * Usage: npx ts-node scripts/initialize-presale.ts
+ * Historical usage: npx ts-node scripts/initialize-presale.ts
  */
 import * as anchor from '@coral-xyz/anchor';
 import { Connection, Keypair, PublicKey, clusterApiUrl } from '@solana/web3.js';

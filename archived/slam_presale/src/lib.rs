@@ -1,3 +1,5 @@
+// ARCHIVED / FROZEN: public presale dropped. Do not deploy this program to
+// mainnet or any other cluster. See ../ARCHIVED.md.
 use anchor_lang::prelude::*;
 
 pub mod constants;

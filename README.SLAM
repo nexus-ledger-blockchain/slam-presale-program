@@ -1,4 +1,6 @@
-# SLAM Presale Program (Anchor)
+# SLAM Presale Program (Anchor) — HISTORICAL / SUPERSEDED
+
+> **Retired.** The public presale is dropped. `slam_presale` is archived and frozen under [`archived/slam_presale/`](./archived/slam_presale/). **Do not deploy it to mainnet.** Current status lives in [`README.md`](./README.md) and [`archived/slam_presale/ARCHIVED.md`](./archived/slam_presale/ARCHIVED.md). The instructions below are historical only.
 
 Solana smart contract managing the SLAM token presale. Implements tiered pricing, vesting schedules, and contribution tracking.
 
