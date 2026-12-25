@@ -1,13 +1,12 @@
 /**
- * Creates the SLAM mint on devnet.
+ * Creates a Classic SPL SLAM mint on devnet for local/devnet reference work.
  *
- * Classic SPL Token, NOT Token-2022: the presale program uses
- * `anchor_spl::token::Token` in every instruction, so a Token-2022 mint
- * fails account validation at initialize. The planned Token-2022 extensions
- * (transfer-fee etc. — see task "Add Token-2022 extensions to the SLAM
- * mint") require migrating the program to `token_interface` first; when that
- * lands, this mint must be recreated and the presale re-initialized
- * (scripts/close-presale-state.ts exists for exactly that reset).
+ * Phase 1: the public presale is dropped and slam_presale is archived/frozen.
+ * Phase 4 mainnet will use a fresh 1B fixed-supply Classic SPL mint (6
+ * decimals) with mint authority revoked at TGE. This script is not that TGE
+ * ceremony and must not be used to revive the archived presale.
+ *
+ * Classic SPL Token, NOT Token-2022.
  *
  * Usage: npx ts-node scripts/create-mint.ts
  */

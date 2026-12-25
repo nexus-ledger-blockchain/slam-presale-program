@@ -1,9 +1,9 @@
 /**
- * Devnet reset: closes the PresaleState PDA via `close_presale_state` so
- * initialize-presale.ts can be run again (e.g. after recreating the SLAM
- * mint). The program refuses to close once any purchase has been recorded.
+ * ARCHIVED / FROZEN — do not run. slam_presale is retired and must never be
+ * deployed on mainnet. See ../ARCHIVED.md.
  *
- * Usage: npx ts-node scripts/close-presale-state.ts
+ * Historical: Devnet reset that closed the PresaleState PDA via
+ * `close_presale_state` so initialize-presale.ts could be run again.
  */
 import * as anchor from '@coral-xyz/anchor';
 import { Connection, Keypair, PublicKey, clusterApiUrl } from '@solana/web3.js';

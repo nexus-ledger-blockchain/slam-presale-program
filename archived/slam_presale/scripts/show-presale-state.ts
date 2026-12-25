@@ -1,3 +1,7 @@
+/**
+ * ARCHIVED / FROZEN — do not run against a live deployment as if the presale
+ * were active. slam_presale is retired. See ../ARCHIVED.md.
+ */
 import * as anchor from '@coral-xyz/anchor';
 import { Connection, Keypair, PublicKey, clusterApiUrl } from '@solana/web3.js';
 import idl from '../target/idl/slam_presale.json';

@@ -1,3 +1,5 @@
+// ARCHIVED / FROZEN: slam_presale is retired. Do not run this suite as part of
+// the active Anchor workspace, and never deploy the program to mainnet.
 import * as anchor from "@coral-xyz/anchor";
 import { Program } from "@coral-xyz/anchor";
 import {

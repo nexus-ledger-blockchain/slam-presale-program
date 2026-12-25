@@ -1,6 +1,11 @@
 [workspace]
 resolver = "2"
-members = ["programs/*"]
+members = [
+    "programs/slam_staking",
+    "programs/slam_governance",
+]
+# slam_presale is archived/frozen and is not a workspace member.
+exclude = ["archived"]
 
 [profile.release]
 overflow-checks = true
