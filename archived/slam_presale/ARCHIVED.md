@@ -31,11 +31,6 @@ None of that is implemented by `slam_presale`. Do not revive this program to sta
 - Historical helpers under `scripts/` and `tests/` in this folder are frozen with the program; they are not part of the active Anchor test/deploy path
 - Last known program id (devnet/localnet, historical): `Fnv8zccRsC7r4FCbjj9pHxHQkd1ZQQA7odHaqDxV7Lau`
 
-## Remaining programs in this repo
+## Remaining program in this repo
 
-`slam_staking` and `slam_governance` stay under `programs/` for **devnet / Phase 3 reference only**, pending Phase 4 redesign:
-
-- Staking: emission-capped staking + slashable reporter accuracy bonds
-- Governance: binding governance via Realms/VSR or Squads + timelock
-
-Those remaining programs are also not a mainnet launch vehicle in their current form.
+`slam_staking` stays under `programs/` as the active Phase 4 program (emission-capped utility staking + slashable reporter accuracy bonds). `slam_governance` is archived under `archived/slam_governance/` because Phase 4 adopts Realms + VSR for binding DAO governance.

@@ -4,15 +4,13 @@
 resolution = true
 skip-lint = false
 
-# Active programs only. slam_presale is archived/frozen under archived/slam_presale
-# and must never be deployed to mainnet. See archived/slam_presale/ARCHIVED.md.
+# Active program only. slam_presale and slam_governance are archived/frozen
+# under archived/ and must never be deployed. See archived/ARCHIVED.md.
 [programs.devnet]
-slam_staking = "FLaXjknGBuX9FYPLzs3CKecYYWVgYuC8nTQequTMxAcH"
-slam_governance = "2vM3ByRmDVDV95mWr1PwX3AKyJtT7Cx5WrQWswn87CkV"
+slam_staking = "FbTRmRdCEuPFskgHwASU1BMNJwarGTaJtMnpg58bSV8F"
 
 [programs.localnet]
-slam_governance = "2vM3ByRmDVDV95mWr1PwX3AKyJtT7Cx5WrQWswn87CkV"
-slam_staking = "FLaXjknGBuX9FYPLzs3CKecYYWVgYuC8nTQequTMxAcH"
+slam_staking = "FbTRmRdCEuPFskgHwASU1BMNJwarGTaJtMnpg58bSV8F"
 
 [registry]
 url = "https://api.apr.dev"
