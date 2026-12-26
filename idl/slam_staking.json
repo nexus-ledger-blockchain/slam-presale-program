@@ -1,0 +1,1547 @@
+{
+  "address": "FbTRmRdCEuPFskgHwASU1BMNJwarGTaJtMnpg58bSV8F",
+  "metadata": {
+    "name": "slam_staking",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "SLAM Phase 4 emission-capped utility staking and slashable reporter bonds"
+  },
+  "instructions": [
+    {
+      "name": "initialize",
+      "discriminator": [
+        175,
+        175,
+        109,
+        31,
+        13,
+        152,
+        155,
+        237
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "vault_authority"
+        },
+        {
+          "name": "slam_mint"
+        },
+        {
+          "name": "stake_vault",
+          "writable": true
+        },
+        {
+          "name": "slash_treasury_vault"
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "slash_authority",
+          "type": "pubkey"
+        },
+        {
+          "name": "max_slash_bps",
+          "type": "u16"
+        },
+        {
+          "name": "unbond_cooldown_secs",
+          "type": "i64"
+        },
+        {
+          "name": "lifetime_emission_cap",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "init_rewards",
+      "discriminator": [
+        24,
+        217,
+        207,
+        96,
+        28,
+        211,
+        144,
+        146
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "vault_authority"
+        },
+        {
+          "name": "slam_mint"
+        },
+        {
+          "name": "reward_vault",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "init_bond_vault",
+      "discriminator": [
+        118,
+        69,
+        31,
+        199,
+        59,
+        204,
+        90,
+        127
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "vault_authority"
+        },
+        {
+          "name": "slam_mint"
+        },
+        {
+          "name": "bond_vault",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "fund_rewards",
+      "discriminator": [
+        114,
+        64,
+        163,
+        112,
+        175,
+        167,
+        19,
+        121
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "slam_mint"
+        },
+        {
+          "name": "funder_slam_account",
+          "writable": true
+        },
+        {
+          "name": "reward_vault",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "duration_secs",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "stake",
+      "discriminator": [
+        206,
+        176,
+        202,
+        18,
+        200,
+        209,
+        179,
+        108
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "stake_position",
+          "writable": true
+        },
+        {
+          "name": "slam_mint"
+        },
+        {
+          "name": "owner_slam_account",
+          "writable": true
+        },
+        {
+          "name": "stake_vault",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "unstake",
+      "discriminator": [
+        90,
+        95,
+        107,
+        42,
+        205,
+        124,
+        50,
+        225
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "stake_position",
+          "writable": true
+        },
+        {
+          "name": "vault_authority"
+        },
+        {
+          "name": "slam_mint"
+        },
+        {
+          "name": "owner_slam_account",
+          "writable": true
+        },
+        {
+          "name": "stake_vault",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "claim_rewards",
+      "discriminator": [
+        4,
+        144,
+        132,
+        71,
+        116,
+        23,
+        151,
+        80
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "stake_position",
+          "writable": true
+        },
+        {
+          "name": "vault_authority"
+        },
+        {
+          "name": "slam_mint"
+        },
+        {
+          "name": "owner_slam_account",
+          "writable": true
+        },
+        {
+          "name": "reward_vault",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "post_bond",
+      "discriminator": [
+        168,
+        151,
+        202,
+        119,
+        163,
+        58,
+        147,
+        247
+      ],
+      "accounts": [
+        {
+          "name": "reporter",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "reporter_bond",
+          "writable": true
+        },
+        {
+          "name": "slam_mint"
+        },
+        {
+          "name": "reporter_slam_account",
+          "writable": true
+        },
+        {
+          "name": "bond_vault",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "request_unbond",
+      "discriminator": [
+        11,
+        35,
+        179,
+        103,
+        226,
+        159,
+        251,
+        63
+      ],
+      "accounts": [
+        {
+          "name": "reporter",
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "reporter_bond",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "complete_unbond",
+      "discriminator": [
+        220,
+        190,
+        97,
+        168,
+        211,
+        183,
+        95,
+        128
+      ],
+      "accounts": [
+        {
+          "name": "reporter",
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "reporter_bond",
+          "writable": true
+        },
+        {
+          "name": "vault_authority"
+        },
+        {
+          "name": "slam_mint"
+        },
+        {
+          "name": "reporter_slam_account",
+          "writable": true
+        },
+        {
+          "name": "bond_vault",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "slash_bond",
+      "discriminator": [
+        143,
+        246,
+        51,
+        243,
+        88,
+        198,
+        217,
+        48
+      ],
+      "accounts": [
+        {
+          "name": "slash_authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "reporter"
+        },
+        {
+          "name": "reporter_bond",
+          "writable": true
+        },
+        {
+          "name": "slash_receipt",
+          "writable": true
+        },
+        {
+          "name": "vault_authority"
+        },
+        {
+          "name": "slam_mint",
+          "writable": true
+        },
+        {
+          "name": "bond_vault",
+          "writable": true
+        },
+        {
+          "name": "slash_treasury_vault",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "dispute_id",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "slash_bps",
+          "type": "u16"
+        },
+        {
+          "name": "destination",
+          "type": {
+            "defined": {
+              "name": "SlashDestination"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "set_paused",
+      "discriminator": [
+        91,
+        60,
+        125,
+        192,
+        176,
+        225,
+        166,
+        218
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "paused",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "set_slash_authority",
+      "discriminator": [
+        238,
+        118,
+        102,
+        67,
+        38,
+        193,
+        62,
+        183
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "new_slash_authority",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "transfer_admin",
+      "discriminator": [
+        42,
+        242,
+        66,
+        106,
+        228,
+        10,
+        111,
+        156
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "new_admin",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "accept_admin",
+      "discriminator": [
+        112,
+        42,
+        45,
+        90,
+        116,
+        181,
+        13,
+        170
+      ],
+      "accounts": [
+        {
+          "name": "pending_admin",
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "StakingConfig",
+      "discriminator": [
+        45,
+        134,
+        252,
+        82,
+        37,
+        57,
+        84,
+        25
+      ]
+    },
+    {
+      "name": "StakePosition",
+      "discriminator": [
+        78,
+        165,
+        30,
+        111,
+        171,
+        125,
+        11,
+        220
+      ]
+    },
+    {
+      "name": "ReporterBond",
+      "discriminator": [
+        189,
+        139,
+        150,
+        95,
+        151,
+        253,
+        122,
+        189
+      ]
+    },
+    {
+      "name": "SlashReceipt",
+      "discriminator": [
+        206,
+        218,
+        67,
+        50,
+        104,
+        121,
+        87,
+        16
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "Initialized",
+      "discriminator": [
+        208,
+        213,
+        115,
+        98,
+        115,
+        82,
+        201,
+        209
+      ]
+    },
+    {
+      "name": "RewardsFunded",
+      "discriminator": [
+        84,
+        233,
+        245,
+        203,
+        228,
+        147,
+        165,
+        92
+      ]
+    },
+    {
+      "name": "Staked",
+      "discriminator": [
+        11,
+        146,
+        45,
+        205,
+        230,
+        58,
+        213,
+        240
+      ]
+    },
+    {
+      "name": "Unstaked",
+      "discriminator": [
+        27,
+        179,
+        156,
+        215,
+        47,
+        71,
+        195,
+        7
+      ]
+    },
+    {
+      "name": "RewardsClaimed",
+      "discriminator": [
+        75,
+        98,
+        88,
+        18,
+        219,
+        112,
+        88,
+        121
+      ]
+    },
+    {
+      "name": "BondPosted",
+      "discriminator": [
+        39,
+        196,
+        2,
+        142,
+        202,
+        74,
+        107,
+        205
+      ]
+    },
+    {
+      "name": "UnbondRequested",
+      "discriminator": [
+        237,
+        10,
+        226,
+        141,
+        212,
+        122,
+        234,
+        197
+      ]
+    },
+    {
+      "name": "UnbondCompleted",
+      "discriminator": [
+        245,
+        220,
+        223,
+        65,
+        136,
+        147,
+        39,
+        96
+      ]
+    },
+    {
+      "name": "BondSlashed",
+      "discriminator": [
+        59,
+        7,
+        252,
+        195,
+        234,
+        156,
+        42,
+        54
+      ]
+    },
+    {
+      "name": "AuthorityUpdated",
+      "discriminator": [
+        133,
+        207,
+        24,
+        122,
+        14,
+        234,
+        91,
+        34
+      ]
+    },
+    {
+      "name": "PauseUpdated",
+      "discriminator": [
+        203,
+        203,
+        33,
+        225,
+        130,
+        103,
+        90,
+        105
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Unauthorized",
+      "msg": "Only the admin can perform this action"
+    },
+    {
+      "code": 6001,
+      "name": "UnauthorizedSlash",
+      "msg": "Only the slash authority can slash a reporter bond"
+    },
+    {
+      "code": 6002,
+      "name": "UnauthorizedAcceptAdmin",
+      "msg": "Pending admin must sign to accept the admin transfer"
+    },
+    {
+      "code": 6003,
+      "name": "Paused",
+      "msg": "Staking, bonding, and reward funding are paused"
+    },
+    {
+      "code": 6004,
+      "name": "ZeroAmount",
+      "msg": "Amount must be greater than zero"
+    },
+    {
+      "code": 6005,
+      "name": "InvalidMintDecimals",
+      "msg": "SLAM mint must use 6 decimals"
+    },
+    {
+      "code": 6006,
+      "name": "FreezeAuthorityMustBeNone",
+      "msg": "SLAM mint freeze authority must be None"
+    },
+    {
+      "code": 6007,
+      "name": "InvalidMaxSlashBps",
+      "msg": "max_slash_bps must be between 1 and 10_000"
+    },
+    {
+      "code": 6008,
+      "name": "InvalidEmissionCap",
+      "msg": "lifetime_emission_cap must be > 0 and <= 50_000_000 SLAM"
+    },
+    {
+      "code": 6009,
+      "name": "InvalidUnbondCooldown",
+      "msg": "unbond_cooldown_secs is outside the allowed bounds"
+    },
+    {
+      "code": 6010,
+      "name": "InvalidRewardDuration",
+      "msg": "Reward duration is outside the allowed bounds"
+    },
+    {
+      "code": 6011,
+      "name": "EmissionCapExceeded",
+      "msg": "Lifetime emission cap would be exceeded"
+    },
+    {
+      "code": 6012,
+      "name": "ZeroRewardRate",
+      "msg": "Reward rate would be zero; increase amount or shorten duration"
+    },
+    {
+      "code": 6013,
+      "name": "InsufficientRewardVault",
+      "msg": "Reward vault does not have enough SLAM to cover this claim"
+    },
+    {
+      "code": 6014,
+      "name": "InsufficientStake",
+      "msg": "Stake amount exceeds the active stake"
+    },
+    {
+      "code": 6015,
+      "name": "InsufficientBond",
+      "msg": "Bond amount exceeds the active bonded amount"
+    },
+    {
+      "code": 6016,
+      "name": "NothingToUnbond",
+      "msg": "No unbonding amount is available to complete"
+    },
+    {
+      "code": 6017,
+      "name": "UnbondCooldownActive",
+      "msg": "Unbond cooldown has not elapsed"
+    },
+    {
+      "code": 6018,
+      "name": "InvalidSlashBps",
+      "msg": "slash_bps must be > 0 and <= max_slash_bps"
+    },
+    {
+      "code": 6019,
+      "name": "ZeroSlashAmount",
+      "msg": "Slash amount rounded to zero"
+    },
+    {
+      "code": 6020,
+      "name": "InvalidSlashTreasury",
+      "msg": "Slash destination token account does not match the configured treasury vault"
+    },
+    {
+      "code": 6021,
+      "name": "InvalidVault",
+      "msg": "Vault token account mint or authority is invalid"
+    },
+    {
+      "code": 6022,
+      "name": "VaultsAlreadyInitialized",
+      "msg": "Reward and bond vaults are already initialized"
+    },
+    {
+      "code": 6023,
+      "name": "VaultsNotInitialized",
+      "msg": "Reward and bond vaults are not initialized"
+    },
+    {
+      "code": 6024,
+      "name": "InvalidAdmin",
+      "msg": "Admin pubkey is invalid"
+    },
+    {
+      "code": 6025,
+      "name": "InvalidSlashAuthority",
+      "msg": "Slash authority pubkey is invalid"
+    },
+    {
+      "code": 6026,
+      "name": "InvalidTimestamp",
+      "msg": "Clock timestamp is invalid"
+    },
+    {
+      "code": 6027,
+      "name": "MathOverflow",
+      "msg": "Arithmetic overflow"
+    },
+    {
+      "code": 6028,
+      "name": "MathUnderflow",
+      "msg": "Arithmetic underflow"
+    }
+  ],
+  "types": [
+    {
+      "name": "StakingConfig",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "pending_admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "slash_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "slash_treasury_vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "slam_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "stake_vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "reward_vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "bond_vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "paused",
+            "type": "bool"
+          },
+          {
+            "name": "max_slash_bps",
+            "type": "u16"
+          },
+          {
+            "name": "unbond_cooldown_secs",
+            "type": "i64"
+          },
+          {
+            "name": "lifetime_emission_cap",
+            "type": "u64"
+          },
+          {
+            "name": "total_rewards_funded",
+            "type": "u64"
+          },
+          {
+            "name": "total_staked",
+            "type": "u64"
+          },
+          {
+            "name": "total_bonded",
+            "type": "u64"
+          },
+          {
+            "name": "reward_rate",
+            "type": "u64"
+          },
+          {
+            "name": "period_finish",
+            "type": "i64"
+          },
+          {
+            "name": "last_update_time",
+            "type": "i64"
+          },
+          {
+            "name": "reward_per_token_stored",
+            "type": "u128"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "vault_authority_bump",
+            "type": "u8"
+          },
+          {
+            "name": "stake_vault_bump",
+            "type": "u8"
+          },
+          {
+            "name": "reward_vault_bump",
+            "type": "u8"
+          },
+          {
+            "name": "bond_vault_bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "StakePosition",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "rewards_owed",
+            "type": "u64"
+          },
+          {
+            "name": "user_reward_per_token_paid",
+            "type": "u128"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReporterBond",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "reporter",
+            "type": "pubkey"
+          },
+          {
+            "name": "bonded_amount",
+            "type": "u64"
+          },
+          {
+            "name": "unbonding_amount",
+            "type": "u64"
+          },
+          {
+            "name": "unbond_ready_at",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SlashReceipt",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "reporter",
+            "type": "pubkey"
+          },
+          {
+            "name": "dispute_id",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "slash_bps",
+            "type": "u16"
+          },
+          {
+            "name": "amount_slashed",
+            "type": "u64"
+          },
+          {
+            "name": "destination",
+            "type": {
+              "defined": {
+                "name": "SlashDestination"
+              }
+            }
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SlashDestination",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Burn"
+          },
+          {
+            "name": "Treasury"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AuthorityKind",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Admin"
+          },
+          {
+            "name": "PendingAdmin"
+          },
+          {
+            "name": "SlashAuthority"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Initialized",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "slash_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "slam_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "stake_vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "reward_vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "bond_vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "slash_treasury_vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "max_slash_bps",
+            "type": "u16"
+          },
+          {
+            "name": "unbond_cooldown_secs",
+            "type": "i64"
+          },
+          {
+            "name": "lifetime_emission_cap",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RewardsFunded",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "funder",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "duration_secs",
+            "type": "u64"
+          },
+          {
+            "name": "reward_rate",
+            "type": "u64"
+          },
+          {
+            "name": "period_finish",
+            "type": "i64"
+          },
+          {
+            "name": "total_rewards_funded",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Staked",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "new_stake",
+            "type": "u64"
+          },
+          {
+            "name": "total_staked",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Unstaked",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "remaining_stake",
+            "type": "u64"
+          },
+          {
+            "name": "rewards_owed",
+            "type": "u64"
+          },
+          {
+            "name": "total_staked",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RewardsClaimed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BondPosted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "reporter",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "bonded_amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UnbondRequested",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "reporter",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "bonded_amount",
+            "type": "u64"
+          },
+          {
+            "name": "unbonding_amount",
+            "type": "u64"
+          },
+          {
+            "name": "unbond_ready_at",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UnbondCompleted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "reporter",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "bonded_amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BondSlashed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "reporter",
+            "type": "pubkey"
+          },
+          {
+            "name": "dispute_id",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "slash_bps",
+            "type": "u16"
+          },
+          {
+            "name": "amount_slashed",
+            "type": "u64"
+          },
+          {
+            "name": "destination",
+            "type": {
+              "defined": {
+                "name": "SlashDestination"
+              }
+            }
+          },
+          {
+            "name": "remaining_bonded",
+            "type": "u64"
+          },
+          {
+            "name": "remaining_unbonding",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AuthorityUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority_kind",
+            "type": {
+              "defined": {
+                "name": "AuthorityKind"
+              }
+            }
+          },
+          {
+            "name": "previous",
+            "type": "pubkey"
+          },
+          {
+            "name": "new_authority",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PauseUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "paused",
+            "type": "bool"
+          }
+        ]
+      }
+    }
+  ]
+}

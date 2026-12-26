@@ -1,66 +1,100 @@
 /**
- * Devnet setup for the SLAM staking program:
- *   1. initialize  (config + stake vault)
- *   2. init_rewards (reward vault)
- *   3. fund the reward vault with SLAM (devnet: minted fresh; mainnet: from the
- *      30B staking pool custody wallet)
+ * Local/devnet setup helper for the Phase 4 slam_staking program.
  *
- * Usage: npx ts-node scripts/setup-staking.ts
+ * This repository change is for review only. Do not run this script against
+ * devnet or mainnet as part of the Phase 4 rewrite PR.
+ *
+ * Usage (local validator only):
+ *   npx ts-node scripts/setup-staking.ts
  */
-import * as anchor from '@coral-xyz/anchor';
-import { Connection, Keypair, PublicKey, clusterApiUrl } from '@solana/web3.js';
-import { TOKEN_PROGRAM_ID, mintTo } from '@solana/spl-token';
-import * as fs from 'fs';
-import * as path from 'path';
-import idl from '../target/idl/slam_staking.json';
+import * as anchor from "@coral-xyz/anchor";
+import { PublicKey } from "@solana/web3.js";
+import { TOKEN_PROGRAM_ID, getAssociatedTokenAddress } from "@solana/spl-token";
+import idl from "../target/idl/slam_staking.json";
 
-const REWARD_FUNDING = 10_000_000; // 10M SLAM into the reward vault for devnet testing
+const MAX_SLASH_BPS = 5_000;
+const UNBOND_COOLDOWN_SECS = 14 * 24 * 60 * 60;
+const LIFETIME_EMISSION_CAP = 50_000_000 * 1_000_000;
 
 async function main() {
-  const connection = new Connection(clusterApiUrl('devnet'), 'confirmed');
-  const secret = JSON.parse(fs.readFileSync(path.join(__dirname, '../../../devnet-wallet.json'), 'utf-8'));
-  const admin = Keypair.fromSecretKey(new Uint8Array(secret));
-  const { mint } = JSON.parse(fs.readFileSync(path.join(__dirname, '../.slam-mint-devnet.json'), 'utf-8'));
-  const slamMint = new PublicKey(mint);
-
-  const wallet = new anchor.Wallet(admin);
-  const provider = new anchor.AnchorProvider(connection, wallet, { commitment: 'confirmed' });
+  const provider = anchor.AnchorProvider.env();
+  anchor.setProvider(provider);
   const program = new anchor.Program(idl as anchor.Idl, provider);
+  const admin = provider.wallet.publicKey;
 
   const seed = (s: string) => Buffer.from(s);
-  const [config] = PublicKey.findProgramAddressSync([seed('staking-config')], program.programId);
-  const [vaultAuthority] = PublicKey.findProgramAddressSync([seed('staking-vault-authority')], program.programId);
-  const [stakeVault] = PublicKey.findProgramAddressSync([seed('staking-stake-vault')], program.programId);
-  const [rewardVault] = PublicKey.findProgramAddressSync([seed('staking-reward-vault')], program.programId);
+  const [config] = PublicKey.findProgramAddressSync([seed("config")], program.programId);
+  const [vaultAuthority] = PublicKey.findProgramAddressSync(
+    [seed("vault-authority")],
+    program.programId
+  );
+  const [stakeVault] = PublicKey.findProgramAddressSync([seed("stake-vault")], program.programId);
+  const [rewardVault] = PublicKey.findProgramAddressSync([seed("reward-vault")], program.programId);
+  const [bondVault] = PublicKey.findProgramAddressSync([seed("bond-vault")], program.programId);
 
-  console.log('Config:', config.toBase58());
-  console.log('Stake vault:', stakeVault.toBase58());
-  console.log('Reward vault:', rewardVault.toBase58());
-
-  const existing = await connection.getAccountInfo(config);
-  if (!existing) {
-    await program.methods.initialize()
-      .accounts({
-        admin: admin.publicKey, config, vaultAuthority, slamMint, stakeVault,
-        tokenProgram: TOKEN_PROGRAM_ID, systemProgram: anchor.web3.SystemProgram.programId,
-        rent: anchor.web3.SYSVAR_RENT_PUBKEY,
-      }).rpc();
-    console.log('initialized config + stake vault');
-    await program.methods.initRewards()
-      .accounts({
-        admin: admin.publicKey, config, vaultAuthority, slamMint, rewardVault,
-        tokenProgram: TOKEN_PROGRAM_ID, systemProgram: anchor.web3.SystemProgram.programId,
-        rent: anchor.web3.SYSVAR_RENT_PUBKEY,
-      }).rpc();
-    console.log('initialized reward vault');
-  } else {
-    console.log('config already exists — skipping init');
+  const mintEnv = process.env.SLAM_MINT;
+  if (!mintEnv) {
+    throw new Error("Set SLAM_MINT to the Classic SPL mint pubkey");
   }
+  const slamMint = new PublicKey(mintEnv);
+  const slashTreasuryVault = await getAssociatedTokenAddress(slamMint, admin);
 
-  // Fund the reward vault (devnet: mint fresh SLAM; admin is the mint authority).
-  await mintTo(connection, admin, slamMint, rewardVault, admin.publicKey, REWARD_FUNDING * 1_000_000);
-  const bal = await connection.getTokenAccountBalance(rewardVault);
-  console.log(`Reward vault funded — balance: ${bal.value.uiAmount} SLAM`);
+  console.log("Config:", config.toBase58());
+  console.log("Stake vault:", stakeVault.toBase58());
+  console.log("Reward vault:", rewardVault.toBase58());
+  console.log("Bond vault:", bondVault.toBase58());
+
+  const existing = await provider.connection.getAccountInfo(config);
+  if (!existing) {
+    await program.methods
+      .initialize(
+        admin,
+        MAX_SLASH_BPS,
+        new anchor.BN(UNBOND_COOLDOWN_SECS),
+        new anchor.BN(LIFETIME_EMISSION_CAP)
+      )
+      .accounts({
+        admin,
+        config,
+        vaultAuthority,
+        slamMint,
+        stakeVault,
+        slashTreasuryVault,
+        tokenProgram: TOKEN_PROGRAM_ID,
+        systemProgram: anchor.web3.SystemProgram.programId,
+      })
+      .rpc();
+    await program.methods
+      .initRewards()
+      .accounts({
+        admin,
+        config,
+        vaultAuthority,
+        slamMint,
+        rewardVault,
+        tokenProgram: TOKEN_PROGRAM_ID,
+        systemProgram: anchor.web3.SystemProgram.programId,
+      })
+      .rpc();
+    await program.methods
+      .initBondVault()
+      .accounts({
+        admin,
+        config,
+        vaultAuthority,
+        slamMint,
+        bondVault,
+        tokenProgram: TOKEN_PROGRAM_ID,
+        systemProgram: anchor.web3.SystemProgram.programId,
+      })
+      .rpc();
+    console.log("initialized Phase 4 staking config + vaults");
+  } else {
+    console.log("config already exists — skipping init");
+  }
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

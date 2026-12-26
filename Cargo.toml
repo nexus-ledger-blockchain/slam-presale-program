@@ -2,9 +2,8 @@
 resolver = "2"
 members = [
     "programs/slam_staking",
-    "programs/slam_governance",
 ]
-# slam_presale is archived/frozen and is not a workspace member.
+# slam_presale and slam_governance are archived/frozen and are not workspace members.
 exclude = ["archived"]
 
 [profile.release]
